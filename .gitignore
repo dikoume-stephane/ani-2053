@@ -81,3 +81,5 @@ Build/
 # Python
 __pycache__/
 *.py[cod]
+# kits
+kits/

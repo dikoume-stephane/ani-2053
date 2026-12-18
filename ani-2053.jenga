@@ -10,6 +10,7 @@ with workspace("ani-2053"):
     configurations(['Debug', 'Release'])
     targetoses([TargetOS.WINDOWS])
     targetarchs([TargetArch.X86_64])
+    loadkit("NKCanvas")
 
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
