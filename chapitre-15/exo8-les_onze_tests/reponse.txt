@@ -1,0 +1,24 @@
+commit : 987304dae
+
+Ce que les tests prouvent :
+NkRefHistorique lui-meme : les onze proprietes de l'historique d'annulation
+sur le vrai modele NkRefBoard — rien a annuler au depart, une suppression
+s'annule, refaire rejoue, une annulation cree un futur, une action nouvelle
+efface le futur, un glisser de cent pas fusionne en une seule annulation et
+rend la position de depart, deux gestes demandent deux annulations, la pile
+est bornee (3 instantanes dans le test 10), et annuler puis refaire redonne
+exactement l'etat (items et actif). Le composant est pur : pas de fenetre,
+pas de texture, pas de fichier.
+
+Ce qu'ils ne prouvent pas :
+Ils ne disent pas que l'application appelle l'historique partout. Ils ne
+prouvent pas que la glue (main.cpp de NkRef) appelle Avant avant chaque
+modification de la planche, ni que les appels sont bien places : par exemple
+au relachement d'un bouton, trop tard ; ni qu'un numero de geste est bien
+donne aux modifications qui se repetent a chaque image. Ils ne prouvent pas
+non plus que les textures survivent a l'annulation ni que la planche reste
+coherente dans l'application qui l'utilise : un composant teste dans un
+programme non teste n'est qu'une garantie partielle.
+
+Et l'instantané ne copie que items et active : les traits de crayon
+(strokes) que NkRefBoard porte aussi ne sont pas couverts par l'historique.

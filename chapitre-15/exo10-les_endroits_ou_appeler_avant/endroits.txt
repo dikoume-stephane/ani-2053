@@ -1,0 +1,23 @@
+commit : 987304dae
+
+La commande :
+git grep -n "boardDirty" -- Applications/NkRef
+
+Les sites : 24 lignes trouvées, dont 19 écrivent boardDirty = true ; la déclaration (489) et les lectures du titre (907, 983, 999, 1941) ne modifient pas la planche.
+
+Avec Avant :
+627 (pasteClipboard, Ctrl+V), 669 (coller dans le menu contextuel), 706 (removeSelected, touche Suppr), 739 (reorderActive, PgUp/PgDn), 1244 (touche X, miroir X), 1247 (touche Y, miroir Y), 1272 (Ctrl+P, Pack), 1333 (Pack du crochet agent), 1397 (bouton Pack du panneau), 1431 (Annuler le dernier trait), 1435 (Effacer tous les traits), 1442 (slider Opacité), 1444 (case Miroir X), 1446 (case Miroir Y), 1581 (coller via agent).
+
+Sans Avant :
+489 (déclaration bool boardDirty = false, dans le bloc de variables), 907 (boardDirty = false après sauvegarde), 983 et 999 (boardDirty = false après ouverture), 1941 (lecture de boardDirty pour l'étoile du titre). Aucun de ces sites ne modifie la planche.
+
+Avec un numéro de geste :
+1173 (relâchement du bouton gauche d'un glisser ou d'un tracé) est l'endroit où la planche est marquée après coup : le glisser a déjà modifié les items pendant NkMouseMoveEvent (DragItems 1192-1227, ScaleCorner, Rotate, Draw) ; l'appel Avant doit aller au début du geste, dans le NkMouseButtonPressEvent qui passe mode à DragItems / ScaleCorner / Rotate / Draw, avec un numéro de geste unique pour que cent pas ne fassent qu'une annulation.
+Le slider Opacité (1442) est appelé à chaque image affichée pendant le glissement : il demande un numéro de geste.
+Les cases Miroir X (1444) et Miroir Y (1446) modifient l'état à chaque clic : un numéro de geste par action.
+
+Ce que l'instantané ne couvre pas :
+NkRefBoard porte aussi les traits de crayon (strokes), que NkRefHistorique ne copie pas ; ils sont modifiés par le crayon en cours de tracé (NkMode::Draw, AppendStrokePoint) et par UndoStroke (1431) et ClearStrokes (1435). L'aperçu (preview), le theme, la grille et la vue ne sont pas dans items mais ne modifient pas la planche.
+
+Mon verdict : LISTES_DIFFERENTES
+Ce qui doit être sauvé (boardDirty, pour l'étoile et l'enregistrement) et ce qui doit être annulable ne coïncident pas : boardDirty couvre aussi les traits de crayon que l'instantané ne copie pas, et l'appel Avant placé au relâchement (1173) arrive trop tard pour s'appliquer à la modification.

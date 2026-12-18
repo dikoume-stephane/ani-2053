@@ -1,0 +1,10 @@
+commit : 987304dae
+
+La conversion :
+(x, z, -y)
+
+Le symptome :
+Un modele debout dans un monde Z monte et exporte avec Z_UP est couche sur le flanc dans un chargeur qui lit en Y montant, ou l'inverse : le triangle qui tenait debout en (0,0,0), (1,0,0), (0,0,2) se retrouve dans le plan y = 0. A l'ecran on voit un objet qui "penche" de 90 degres, comme s'il avait subi un quart de tour autour de X.
+
+Sans lire le fichier :
+Sur une simple capture, l'objet est couche : son axe qui monte (la hauteur, le Z local) est devenu horizontal (le long de -Y ou de Z). Le quart de tour est exact (multiple de 90 degres), pas un angle quelconque : un angle bizarre signalerait une autre erreur (echelle ou pivot), pas un axe mal converti. Un objet "a plat" ou "se couchant" alors que l'exportateur etait en Z montant est la signature du defaut d'axe montant.
