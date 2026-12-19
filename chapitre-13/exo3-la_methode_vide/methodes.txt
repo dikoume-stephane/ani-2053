@@ -1,0 +1,8 @@
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:397 DistortionEffect::Reset SUSPECTE MUETTE
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:400 DistortionEffect::OnSampleRateChanged SUSPECTE MUETTE
+Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/Vulkan/NkVulkanRenderer2D.h:163 NkVulkanRenderer2D::Shutdown JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:12 NkNoopCameraBackend::Shutdown JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKWindow/src/NKWindow/Platform/Noop/NkNoopGamepad.h:37 NkNoopGamepad::Rumble JUSTIFIEE COMMENTEE
+
+La plus suspecte : DistortionEffect::Reset — l'interface IAudioEffect promet « remet l'état interne à zéro (buffers de délai, etc.) » ; DistortionEffect a un état (filtre et traitement dépendant du sample rate) que Reset laisse intact, et OnSampleRateChanged vide aussi.
+Ce que j'ai lu pour trancher : NkAudio.h (IAudioEffect : Reset, OnSampleRateChanged), NkAudioEffects.h (DistortionEffect 388-401), NkVulkanRenderer2D.h (#else 151-182 : classe de secours sans en-têtes Vulkan, commentaire « Stub when Vulkan headers are not available »), NkNoopCameraBackend.h (en-tête l.2 « Stub headless », Shutdown l.12), NkNoopGamepad.h (en-tête « fallback no-op gamepad backend », Rumble l.37).

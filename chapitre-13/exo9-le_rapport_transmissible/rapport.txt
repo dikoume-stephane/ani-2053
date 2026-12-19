@@ -1,0 +1,19 @@
+commit : 987304dae
+
+Le symptôme :
+EnqueuePriority est déclarée dans NkThreadPool.h (« Les tâches high-priority sont traitées avant les normal/low ») mais, sur une tâche haute soumise APRÈS une tâche basse, la basse s'exécute d'abord. L'ordre est celui d'arrivée : la priorité n'a aucun effet. À noter : le commentaire juste en dessous de la même déclaration dit « Implémentation actuelle : la priorité est ignorée (stub pour extension future) », et le corps de NkThreadPool.cpp:486 appelle simplement Enqueue(task) sans trier par priorité (le paramètre priority est ignoré).
+
+Le témoin :
+temoin.cpp (41 lignes), un pool d'un seul ouvrier, une première tâche qui attend un NkSemaphore à zéro (les tâches suivantes s'empilent sans commencer), puis deux essais : (1) basse (-2) soumise avant haute (+2), (2) haute soumise avant basse. Libération du feu, Join, ordre noté. Sortie recopiée dans resultats.txt :
+  basse soumise en premier : obtenu basse puis haute, attendu haute puis basse ECHEC
+  haute soumise en premier : obtenu haute puis basse, attendu haute puis basse OK
+Le second essai OK est attendu (ordre d'arrivée) ; c'est le premier qui montre le défaut.
+
+Ce que j'ai éliminé :
+Le hasard de l'ordonnancement (pool à un seul ouvrier, feu à zéro qui bloque toute exécution avant la libération) ; le nombre d'ouvriers ; le fait qu'EnqueuePriority n'existe pas (elle compile et s'appelle) ; une erreur de mon harnais (le même pool à un ouvrier avec Enqueue tout court donne le même ordre d'arrivée).
+
+Ce que je soupçonne :
+Ce n'est pas un bug caché mais un stub assumé : le corps de EnqueuePriority relève simplement Enqueue(task) et ignore priority ; l'en-tête le dit lui-même ligne au-dessus. La priorité « high avant low » n'est donc pas implémentée, seul le contrat de l'API est écrit.
+
+Ce que je n'ai pas vérifié :
+Je n'ai pas testé EnqueuePriority avec plusieurs ouvriers, ni le comportement en cas de concurrence réelle (plusieurs producteurs), ni les autres promesses de l'en-tête (work-stealing, affinité, Shutdown gracieux, ParallelFor). Je n'ai pas vérifié si du code du dépôt compte aujourd'hui sur la priorité (recherche d'appelants de EnqueuePriority non faite). Testé sur Windows x86_64, clang llvm-mingw, Debug.

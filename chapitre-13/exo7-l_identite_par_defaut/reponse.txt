@@ -1,0 +1,27 @@
+L'identité est-elle exacte : non
+
+Ce que le test autorise :
+Avec la vue par défaut (centre (W/2, H/2), taille W x H, rotation 0) et un viewport
+plein cadre (0, 0, W, H), la projection ajoutée donne bien le pixel demandé, mais
+pas au bit près : mesurés en float32, l'écart maximal est de 6.10351563e-05 pixel
+sur 800x600, 1280x720 et 333x217, et 0.000122070313 pixel sur 1920x1080 (soit
+0,06 à 0,12 millième de pixel). La tolérance retenue est 0.001 pixel (un millième),
+et les quatre tailles passent. Sur 800x600, 210 048 points sur 481 401 sont
+exactement égaux ; sur 1920x1080, 518 396 sur 2 076 601. La correction est donc
+acceptée : elle ne change rien pour qui ne demande rien, à l'erreur d'arrondi
+float près. Le témoin zoomé (centre (400,300), taille 400x300) s'écarte de 400
+pixels, ce qui prouve que le test sait échouer.
+
+Ce que le test ne prouve pas :
+Il ne teste que la vue par défaut et un viewport plein cadre, à rotation nulle : il
+ne dit rien des zooms, des rotations ni des viewports partiels (fenêtre décalée,
+écran divisé). Il ne prouve pas non plus que les autres backends (Vulkan, DirectX11,
+DirectX12) projettent pareil, ni que les appels qui comptent sur l'ancien comportement
+(texte, sprite, caméra déjà corrigés ailleurs) ne sont pas cassés. Et il utilise la
+copie de l'étalage sur le viewport que l'énoncé impose, pas le code du dorsal
+logiciel réel.
+
+Note : la compilation de NkRenderer2DTypes.cpp avec -Wall donne trois avertissements
+qui viennent du fichier du moteur, pas de mon test : variables non utilisées
+'half_w' et 'half_h' (lignes 90 et 91) et fonction statique non utilisée 'MatIdentity'
+(ligne 13). Je n'ai pas modifié le fichier du moteur.

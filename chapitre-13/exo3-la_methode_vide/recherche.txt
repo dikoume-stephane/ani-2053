@@ -1,0 +1,7 @@
+commit : 987304dae
+
+La commande :
+git grep -n -E "override[[:space:]]*\{[[:space:]]*\}" -- "Kernel/*.h" ; git grep -n -A1 -E "override[[:space:]]*\{[[:space:]]*$" -- "Kernel/*.h" | grep -E -- "-[0-9]+-[[:space:]]*}[[:space:]]*$" | wc -l
+
+Le nombre trouvé : 49
+(3 méthodes dont le corps vide tient sur une ligne « override { } », plus 46 dont l'accolade ouvrante est en fin de ligne et la fermante sur la ligne suivante : 3 + 46 = 49. Compte limité aux en-têtes Kernel/*.h, lignes commentées exclues ; les méthodes pures = 0 n'ont pas de corps et ne sont pas comptées.)
