@@ -1,0 +1,46 @@
+commit : 987304dae
+Minutes : 20
+
+Le fichier de projet :
+Applications/Gemcrush/GemCrush.jenga déclare une application fenêtrée C++17 qui
+compose NKCanvas, NKGui, NKWindow, NKMath, NKContainers, NKCore, NKFileSystem,
+NKLogger… ; il ne contient aucune règle de jeu, seulement la construction et
+les chemins (src/main.cpp + src/Gemcrush/**).
+
+Le main :
+src/main.cpp (1099 lignes) ouvre une fenêtre NKWindow et un canvas NKCanvas,
+crée le plateau NkGemBoard, puis boucle sur les événements. Il offre l'option
+--selftest : RunSelfTest() (l. 300-583) joue un banc du GESTE sans fenêtre ni
+GPU et couvre 8 cas (glisse au-delà du seuil, glisse sous le seuil, tap+tap,
+diagonale, carte dessin/clic, déterminisme des niveaux, étoiles à la ressource,
+ressource gelée à la victoire) et conclut « 8 cas sur 8 : VERT ».
+
+Les en-têtes :
+NkGem.h : une gemme (couleur logique, forme, état, position de grille,
+animation). NkGemBoard.h : plateau/grille ; il inclut NKWindow/Core/NkEvent.h
+l.37 et NKGui/Core/NkGuiDrawList.h l.38 (le plateau se dessine dans la liste de
+dessin NKGui), et son .cpp inclut Gemcrush/Ui/NkGemArt.h et NkGemTheme.h :
+ce n'est donc pas du règles pur malgré son rangement hors de Ui.
+NkMatchFinder.h : détection des alignements >=3 et gemmes spéciales.
+NkGemLevels.h : modes de jeu, niveaux, progression sauvegardée.
+
+Les tests :
+Pas de dossier de test séparé. La seule vérification est RunSelfTest() dans
+src/main.cpp, accessible par --selftest (l. 300-583, appelé l. 596-597), qui
+teste le geste et le déterminisme des niveaux sans ouvrir de fenêtre.
+
+Le rapport règles/glue :
+2469 / 3763
+
+Ce que je sais :
+GemCrush est un match-3 : plateau de gemmes (NkGemBoard), détecteur
+d'alignements (NkMatchFinder), 8 niveaux avec progression sauvegardée
+(NkGemLevels). La logique est dans src/Gemcrush, la glue d'écran dans
+src/Gemcrush/Ui et main.cpp. Le geste et les niveaux sont déterministes, ce
+que vérifie le selftest.
+
+Ce que je ignore encore :
+Le détail des 8 cas du selftest (seuils, formules), le format de sauvegarde de
+la progression, la façon dont NkGemBoard peint dans la liste de dessin NKGui,
+les règles des gemmes spéciales de NkMatchFinder et le contenu des 8 niveaux
+de NkGemLevels : je n'ai lu aucun .cpp hors main.

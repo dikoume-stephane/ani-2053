@@ -1,0 +1,31 @@
+commit : 987304dae
+
+Ce que le banc vérifie déjà :
+Le banc (NkDamesBanc.cpp) joue deja une partie de controle sur 400 tours
+avec des coups choisis au hasard (NkDamesChoisirCoup, graine fixe 12345), et
+il verifie seulement deux choses : qu'aucun coup n'est refuse et qu'au moins
+20 tours ont ete joues. Il verifie aussi, cas par cas, les regles de prise
+obligatoire, de rafle maximale, de prise en arriere du pion, de deplacement
+interdit vers l'arriere, de glissement de la dame, de promotion et de
+blocage (le NOIR gagne). Il ne dit rien de la fin naturelle d'une partie ni
+du gagnant.
+
+Ce que mon test ajoute :
+Il joue une partie complete avec la strategie imposee (le premier coup de
+CoupsLegaux a chaque tour), du debut jusqu'a EstTerminee vrai. Il verifie
+que la partie se termine (avant 1000 coups), qu'aucun coup n'est refuse,
+qu'il n'y a plus aucun coup legal au camp au trait, que le gagnant est bien
+l'autre camp (le camp au trait n'a pas de coup), et il affiche le resultat
+(94 coups, blancs 0 pieces, noirs 14 pieces, gagnant NOIR). Il rejoue une
+seconde partie identique pour prouver que les regles sont deterministes :
+meme nombre de coups, memes effectifs, meme gagnant.
+
+Ce qu'il ne protège pas :
+Il ne protege pas les regles elles-memes : il ne verifie ni la prise
+obligatoire, ni la rafle maximale, ni la promotion, ni le deplacement des
+pions et des dames (c'est le role du banc). Il ne couvre pas la partie nulle
+par repetition ou par limite de coups si la partie depassait 1000 coups
+(alors le test echoue a juste titre). Il ne couvre pas l'interface, la mise
+en page, les animations ni les clics : il ne joue que des coups legaux.
+Un seul chemin (toujours coups[0]) est explore : une regle fausse qui ne
+serait atteinte que par un autre coup passerait inapercue.

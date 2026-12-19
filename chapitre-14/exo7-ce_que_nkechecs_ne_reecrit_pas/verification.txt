@@ -1,0 +1,35 @@
+commit : 987304dae
+
+Les modules composés :
+NKCanvas (NkCanvasApp.h, NkCanvasGuiApp.h, NkCanvasTexte.h, NkCanvasSplash.h),
+NKGui (NkGuiContext.h, NkGuiFont.h), NKEvent (NkKeyboardEvent.h), NKWindow
+(NKMain.h), NKAudio (NkAudio.h), NKContainers, NKCore, NKLogger — lus dans les
+#include de Applications/NkEchecs/src.
+
+La commande :
+git grep -n "bool NkDansRect" -- Applications/NkEchecs ; git grep -n "bool NkGuiRectContains" -- Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h ; git grep -n "Contains(" -- Kernel/Foundation/NKMath/src/NKMath/NkRectangle.h
+
+Ce que j'ai comparé :
+Parmi les aides écrites dans le jeu (NkEchecsEcran.cpp), trois aides de texte
+— MesurerW, Texte, TexteDansBoite (NkEchecsEcran.cpp:21-34) — DÉLÈGUENT à
+renderer::NkTexteLargeur, NkTexte, NkTexteDansBoite de NKCanvas
+(NKCanvas/App/NkCanvasTexte.h) : ce ne sont pas des doublons (corrigé le
+2026-09-01). J'ai comparé NkDansRect (NkEchecsEcran.cpp:38) avec
+NkGuiRectContains (NKGui/Core/NkGuiTypes.h:393) et NkRectangle::Contains
+(NKMath/NkRectangle.h:251 et 256) : mêmes entrées (rectangle + point), même
+résultat, mêmes bornes demi-ouvertes (x >= r.x && x < r.x + r.w && y >= r.y &&
+y < r.y + r.h).
+
+Ce que NkEchecs réécrit :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:38  NkDansRect(const NkRect&, const NkVec2f&)
+  == Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h:393  NkGuiRectContains(const NkRect&, const NkVec2&)
+  == Kernel/Foundation/NKMath/src/NKMath/NkRectangle.h:251  NkRectangle::Contains(T, T)
+  et Kernel/Foundation/NKMath/src/NKMath/NkRectangle.h:256  NkRectangle::Contains(const NkVec2T<U>&)
+NkEchecs inclut déjà NKGui/Core/NkGuiContext.h, donc NkGuiRectContains est
+disponible ; les trois aides de texte ne sont pas des doublons (elles relaient
+NKCanvasTexte.h).
+
+Mon verdict : TIENT_AVEC_RESERVE
+Le jeu compose bien tous ses modules et ne réécrit aucune règle du moteur,
+mais il garde une aide d'une ligne, NkDansRect, identique à NkGuiRectContains
+que NKGui offrait déjà : la promesse tient donc, avec cette réserve.
