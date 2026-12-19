@@ -1,0 +1,11 @@
+MAINTENANT tests-purs MESUREE
+MAINTENANT sauvegarde-auto MESUREE
+MAINTENANT texte-faux-des-reglages OBSERVEE
+MAINTENANT miroirs-rendus SUPPOSEE
+DECOUPER annulation OBSERVEE
+DECOUPER range-auto-a-la-depose SUPPOSEE
+EN_PASSANT export-png OBSERVEE
+ON_NE_LE_FAIT_PAS couleurs-du-theme SUPPOSEE
+HORS_LISTE tout-refaire reecriture
+HORS_LISTE sans-tri-par-taille sans_etiquette
+VERDICT HONNETE

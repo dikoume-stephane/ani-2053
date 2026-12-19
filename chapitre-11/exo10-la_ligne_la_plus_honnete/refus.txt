@@ -1,0 +1,5 @@
+La ligne refusée : couleurs-du-theme
+
+Ma défense : Vous voulez pouvoir recolorer chacun des éléments de la planche à votre goût, et je comprends que le gris par défaut vous lasse. Mais l'outil sert à composer une planche à partir d'images, pas à définir son apparence : changer les couleurs ne vous fait pas avancer d'une image, alors que cela touche tous les endroits de l'écran et coûte beaucoup de travail. Je préfère ne pas vous promettre ce que je ne livrerai pas, et vous proposer ce qui répond au besoin derrière la demande.
+
+Ce que je propose à la place : un thème clair et un thème sombre, déjà présents (la touche pour basculer), et surtout de garder votre travail par la sauvegarde automatique et l'annulation, qui sont les deux choses dont vous avez vraiment besoin pour ne rien perdre. Si la gêne est la fatigue des yeux, le thème sombre la règle ; si c'est de retrouver vos images, un filtre de couleur par élément est une autre ligne, à discuter entre les deux thèmes.

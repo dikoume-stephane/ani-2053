@@ -1,0 +1,20 @@
+Membre : NkRefItem::id
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:67
+Lu par : personne (seul AddItem le renvoie à la ligne 73, et les deux appelants main.cpp:624 et main.cpp:666 ignorent la valeur de retour)
+Verdict : inutile
+Preuve : le compteur mNextId et l'affectation servent à donner un identifiant stable à chaque image, mais aucun code ne s'en sert pour retrouver, sélectionner ou sérialiser une image. Un id qui n'est ni lu ni écrit dans le fichier ne coûte rien à l'utilisateur ; il ne fait que tourner un compteur.
+
+Membre : NkRefItem::sourcePath
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:71
+Lu par : personne
+Verdict : défaut
+Preuve : AddItem garde le chemin du fichier source dans l'item, mais ni main.cpp ni NkRefFile ne le relisent : l'utilisateur ne peut jamais retrouver d'où vient une image, et le chemin n'est pas enregistré dans le .nkref (NkRefSerialize ne l'écrit pas). Le commentaire promet « Étape 2 : octets embarqués » ; en attendant, la donnée est posée et perdue.
+
+Membre : NkText::mOutlineThickness
+Écrit dans : Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:154
+Lu par : le getter GetOutlineThickness (NkSprite.h:166) seulement ; le dessin du texte (NkSprite.cpp) ne le lit jamais
+Verdict : défaut
+Preuve : SetOutlineThickness pose la valeur et GetOutlineThickness la rend, mais NkSprite.cpp ne contient aucune lecture de mOutlineThickness (ni de mOutlineColor) : appeler SetOutlineThickness sur un NkText ne change pas le rendu. C'est le même type de faute que les miroirs d'avant la correction : un setter qui pose un membre que personne ne lit.
+
+Ce que la lecture seule n'aurait pas montré :
+Une méthode ou un membre mort se lit exactement comme un membre vivant : SetOutlineThickness a une signature parfaite, un commentaire, un getter, et il compile. Rien dans la lecture de NkSprite.h ne dit que personne ne l'appelle ni que le dessin ne le lit. C'est la recherche de qui lit la donnée — à travers tout le dépôt, pas dans le seul fichier — qui le trahit : une affectation se trouve partout, une lecture nulle part. La lecture laisse croire que c'est branché ; la recherche prouve que ça ne l'est pas.

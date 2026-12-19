@@ -1,0 +1,34 @@
+commit : 987304dae
+
+Les miroirs :
+git grep -n "GetFlipX" -- Kernel
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Batch/NkBatchRenderer2D.cpp:479:			if (sprite.GetFlipX()) {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.cpp:51:		bool NkSprite::GetFlipX() const {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:82:				bool GetFlipX() const;
+Le membre mFlipX est désormais lu par le dessin, dans NkBatchRenderer2D.cpp:479 (if (sprite.GetFlipX())).
+
+Membre 1 : NkRefItem::id
+git grep -n "\.id\b" -- Applications/NkRef/src
+Applications/NkRef/src/NkRef/NkRefBoard.h:67:				it.id = mNextId++;
+Applications/NkRef/src/NkRef/NkRefBoard.h:73:				return it.id;
+git grep -n "board.AddItem(" -- Applications/NkRef/src
+Applications/NkRef/src/NkRef/main.cpp:624:		board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:666:		board.AddItem(world, clip.width, clip.height, NkString());
+Le seul usage est l'écriture (NkRefBoard.h:67) et le retour de AddItem (73) ; les deux appelants ignorent la valeur de retour : id n'est jamais lu.
+
+Membre 2 : NkRefItem::sourcePath
+git grep -n "sourcePath" -- Applications/NkRef/src
+Applications/NkRef/src/NkRef/NkRefBoard.h:44:			NkString sourcePath; ///< vide = collée du presse-papiers (Étape 2 : octets embarqués)
+Applications/NkRef/src/NkRef/NkRefBoard.h:65:			uint32 AddItem(const NkVec2f &worldPos, uint32 texW, uint32 texH, const NkString &sourcePath) {
+Applications/NkRef/src/NkRef/NkRefBoard.h:71:				it.sourcePath = sourcePath;
+Le membre est posé par AddItem (NkRefBoard.h:71) et rien ne le lit : ni main.cpp, ni NkRefFile, ni le dessin.
+
+Membre 3 : NkText::mOutlineThickness
+git grep -n "mOutlineThickness" -- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:153:				void SetOutlineThickness(float32 t) {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:154:					mOutlineThickness = t;
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:166:					return mOutlineThickness;
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:203:				float32 mOutlineThickness = 0.f;
+git grep -n "mOutline" -- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.cpp
+(aucune sortie : NkSprite.cpp ne lit jamais mOutlineThickness ni mOutlineColor)
+Le setter l'écrit (154), le getter le rend (166), mais le dessin du texte (NkSprite.cpp) ne lit jamais mOutlineThickness ; seul NkShape.cpp le lit, pour une autre classe.

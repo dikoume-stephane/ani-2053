@@ -1,0 +1,8 @@
+Cinquante :
+images : 50, octets : 51832, ecrire : 0.622 ms, relire : 0.384 ms
+images : 50, octets : 51832, ecrire : 0.508 ms, relire : 0.367 ms
+images : 50, octets : 51832, ecrire : 0.486 ms, relire : 0.407 ms
+Deux cents :
+images : 200, octets : 207232, ecrire : 2.337 ms, relire : 1.966 ms
+images : 200, octets : 207232, ecrire : 2.449 ms, relire : 1.745 ms
+images : 200, octets : 207232, ecrire : 2.191 ms, relire : 1.950 ms

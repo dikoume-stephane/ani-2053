@@ -1,0 +1,11 @@
+10
+annulation 5 5 OBSERVEE MANQUE
+sauvegarde-auto 4 1 MESUREE MANQUE
+texte-faux-des-reglages 3 1 OBSERVEE MANQUE
+tests-purs 1 2 MESUREE SOCLE annulation
+miroirs-rendus 3 2 SUPPOSEE MANQUE
+export-png 2 2 OBSERVEE MANQUE
+range-auto-a-la-depose 3 3 SUPPOSEE MANQUE
+couleurs-du-theme 1 4 SUPPOSEE MANQUE
+tout-refaire 4 5 SUPPOSEE REECRITURE
+sans-tri-par-taille 2 1 - MANQUE
