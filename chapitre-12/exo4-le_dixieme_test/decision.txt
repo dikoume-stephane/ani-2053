@@ -1,0 +1,14 @@
+Le dixième test :
+Un temps négatif ne recule pas le temps écoulé : intervalle 60, Touch(), 30 Tick(1) (E = 30), puis
+Tick(-100), puis 28 Tick(1) (E = 58), puis Tick(1) doit rendre faux (E = 59) et le Tick(1) suivant doit rendre vrai
+(E = 60). Les neuf tests ne passent jamais dt < 0 : ils horlogent toujours en positif. Le dixième pose la
+question de savoir ce que Tick doit faire d'un temps qui recule.
+
+Il passait du premier coup : non
+
+La décision :
+Le code avait raison, le test était faux : ma première version vérifiait que le Tick(1) après 30 + 29 pas
+rendrait faux puis vrai, mais E valait déjà 59 puis 60, donc il rendait vrai au premier appel. Le composant
+(tel que je l'ai écrit) ignore dt <= 0 et ne fait jamais reculer E, ce qui est le comportement voulu par la règle
+« Tick ajoute d à E si d est plus grand que zéro ». J'ai corrigé le test (28 pas au lieu de 29) : il passe, et il
+documente désormais la décision « le temps ne recule pas » que les neuf premiers ne couvraient pas.

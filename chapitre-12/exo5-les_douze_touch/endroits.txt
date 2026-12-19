@@ -1,0 +1,26 @@
+main.cpp:627 ajout ETOILE
+main.cpp:669 ajout ETOILE
+main.cpp:706 suppression ETOILE
+main.cpp:739 profondeur ETOILE
+main.cpp:1173 deplacement ETOILE
+main.cpp:1214 echelle SANS_ETOILE
+main.cpp:1229 rotation SANS_ETOILE
+main.cpp:1244 miroir ETOILE
+main.cpp:1247 miroir ETOILE
+main.cpp:1272 rangement ETOILE
+main.cpp:1333 rangement ETOILE
+main.cpp:1397 rangement ETOILE
+main.cpp:1431 trait ETOILE
+main.cpp:1435 effacement ETOILE
+main.cpp:1442 opacite ETOILE
+main.cpp:1444 miroir ETOILE
+main.cpp:1446 miroir ETOILE
+main.cpp:1581 rangement ETOILE
+main.cpp:1649 opacite ETOILE
+main.cpp:1651 miroir ETOILE
+main.cpp:1653 miroir ETOILE
+main.cpp:982 ouverture SANS_ETOILE
+
+Le treizième : main.cpp:1268 grille
+Comment je l'ai trouvé : en relisant les arguments de NkRefSerialize (ligne 897 : board, imgs.Data(), view, darkTheme, showGrid) et en cherchant où darkTheme et showGrid sont modifiés (git grep -n "showGrid = \|darkTheme = "). La touche G fait showGrid = !showGrid (1268), le thème change en 1349, 1495 et 1501 : la grille et le thème sont dans le fichier enregistré mais aucun ne met boardDirty à vrai, donc l'étoile ne s'allume pas.
+Ce que l'étoile change au branchement : l'étoile (boardDirty) est un signal unique pour « la planche a changé » ; Touch doit être appelé partout où boardDirty = true l'est (dans main.cpp), et manque partout où boardDirty ne l'est pas : au relâchement du geste (1173) plutôt qu'à chaque pas (1195, 1214, 1229), et sur la grille (1268), le thème (1349, 1495, 1501) et l'ouverture (983) qui remplace la planche. L'appel Touch doit être posé juste après chacun des 19 boardDirty = true (et sur 1268 pour la grille), car l'étoile ne voit ni la grille, ni le thème, ni l'ouverture qui ne touche pas boardDirty.

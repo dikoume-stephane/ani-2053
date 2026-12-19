@@ -1,0 +1,58 @@
+commit : 987304dae
+
+Les appels :
+git grep -n "board\.\(AddItem\|MoveSelected\|MirrorSelected\|RemoveSelected\|RaiseActive\|Pack\|BeginStroke\|AppendStrokePoint\|UndoStroke\|ClearStrokes\)" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:624:		board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:666:		board.AddItem(world, clip.width, clip.height, NkString());
+Applications/NkRef/src/NkRef/main.cpp:693:		board.MoveSelected({dx / view.zoom, dy / view.zoom});
+Applications/NkRef/src/NkRef/main.cpp:698:		board.RemoveSelected(removed);
+Applications/NkRef/src/NkRef/main.cpp:731:		const int32 other = board.RaiseActive(up);
+Applications/NkRef/src/NkRef/main.cpp:1100:					board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+Applications/NkRef/src/NkRef/main.cpp:1195:						board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+Applications/NkRef/src/NkRef/main.cpp:1243:					board.MirrorSelected(true);
+Applications/NkRef/src/NkRef/main.cpp:1246:					board.MirrorSelected(false);
+Applications/NkRef/src/NkRef/main.cpp:1271:					board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1332:			board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1396:					board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1430:					board.UndoStroke();
+Applications/NkRef/src/NkRef/main.cpp:1434:					board.ClearStrokes();
+Applications/NkRef/src/NkRef/main.cpp:1580:					board.Pack(16.0f);
+
+Ce que le fichier garde :
+git grep -n "NkRefSerialize" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:897:		nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+L'enregistrement garde donc board (items, strokes, active...), les images, la vue (view), le thème (darkTheme) et la grille (showGrid).
+Où ils sont modifiés :
+git grep -n "showGrid = \|darkTheme = " -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:501:	bool darkTheme = true;
+Applications/NkRef/src/NkRef/main.cpp:502:	bool showGrid = true; // grille (et axes) du canevas — persistée dans le .nkref
+Applications/NkRef/src/NkRef/main.cpp:976:		showGrid = loadedGrid;
+Applications/NkRef/src/NkRef/main.cpp:978:			darkTheme = loadedDark;
+Applications/NkRef/src/NkRef/main.cpp:1268:					showGrid = !showGrid; // grille (aussi dans panneau/Réglages)
+Applications/NkRef/src/NkRef/main.cpp:1349:			darkTheme = agent.themeDark; // même chemin que la case du panneau
+Applications/NkRef/src/NkRef/main.cpp:1354:			showGrid = agent.gridShow; // même état que la case / touche G
+Applications/NkRef/src/NkRef/main.cpp:1495:						darkTheme = true;
+Applications/NkRef/src/NkRef/main.cpp:1501:						darkTheme = false;
+
+L'étoile :
+git grep -n "boardDirty = true" -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:627:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:669:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:706:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:739:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1173:				boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1244:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1247:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1272:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1333:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1397:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1431:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1435:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1442:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1444:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1446:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1581:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1649:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1651:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1653:						boardDirty = true;
+19 lignes boardDirty = true.

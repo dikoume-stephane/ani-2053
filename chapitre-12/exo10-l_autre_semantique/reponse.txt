@@ -1,0 +1,8 @@
+La fenêtre de chacune :
+Depuis la sauvegarde : le témoin (I=60, 600 Tick(1) sans rien changer, Touch(), Tick(1)) rend vrai, donc « sauvegarde OK ». Dans le scénario, Touch() a lieu avant l'appel 150 alors que le temps écoulé vaut déjà 600 s : le Tick(1) de l'appel 150 rend vrai tout de suite → secours 150, fenêtre 0. Depuis la modification : le même témoin rend faux (« modification ECHEC »), car Touch() remet E à 0 ; le scénario sauvegarde au 209e appel (150 + 59), fenêtre 59 s.
+
+Ce que perd l'artiste qui part déjeuner :
+Avec « depuis la modification », l'artiste qui a modifié puis attend 59 s avant de partir perd tout ce qu'il a fait jusqu'au prochain secours au 209e appel : le travail des 59 dernières secondes (le fichier sur disque a la version de l'appel 150, le secours n'est pas encore écrit quand il quitte). Avec « depuis la sauvegarde », son travail est couvert immédiatement (fenêtre 0) parce que l'intervalle était déjà écoulé depuis la dernière sauvegarde : la première modification après une longue pause est sauvée tout de suite. Dans les deux cas la fenêtre maximale est bornée par l'intervalle (60 s), mais seule la sémantique « depuis la sauvegarde » protège la première modification après une longue inactivité.
+
+La sémantique que je garde :
+Je garde « depuis la sauvegarde » : c'est elle qui protège l'artiste qui part déjeuner — sa première modification après une longue pause est sauvée au Tick suivant (fenêtre 0), alors que « depuis la modification » le laisse 59 secondes non protégées à chaque fois qu'il s'éloigne juste après une action. Le coût est une sauvegarde un peu plus fréquente après une pause, ce qui est préférable à une perte de données.
