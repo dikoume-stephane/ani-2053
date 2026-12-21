@@ -2,9 +2,6 @@
 
 #include "NkRef/NkRefBoard.h"
 
-// Historique d'annulation par instantanes contre le vrai modele NkRefBoard.
-// Il ne connait ni texture, ni fenetre, ni fichier : un instantane est une
-// copie de items et de active (NkVector se copie en profondeur).
 class NkRefHistorique
 {
 public:

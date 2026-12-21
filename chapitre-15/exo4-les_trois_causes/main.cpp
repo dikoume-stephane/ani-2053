@@ -19,7 +19,7 @@ int main()
         string cause, action;
         int q = 0;
 
-        // R1 : le format prévoit-il cette propriété ?
+        // R1 
         ++q;
         if (r1 == "NON")
         {
@@ -33,7 +33,7 @@ int main()
         }
         else
         {
-            // R2 : est-elle écrite dans les octets du fichier ?
+            // R2
             ++q;
             if (r2 == "NON")
             {
@@ -47,7 +47,7 @@ int main()
             }
             else
             {
-                // R3 : le chargeur la lit-il ?
+                // R3
                 ++q;
                 if (r3 == "NON")
                 {

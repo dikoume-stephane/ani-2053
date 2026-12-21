@@ -12,7 +12,7 @@ int main()
     cin >> U;
 
     vector<string> ordre;
-    map<string, bool> inclure; // besoin de la definition complete ?
+    map<string, bool> inclure; 
     for (int i = 0; i < U; ++i)
     {
         string type, emploi;
