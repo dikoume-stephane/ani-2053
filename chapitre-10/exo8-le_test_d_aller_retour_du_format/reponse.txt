@@ -1,0 +1,8 @@
+La ligne que j'ai changée :
+Dans copie/NkRef/NkRefFile.h, ligne 185 de NkRefDeserialize : li.item.opacity = r.F32(); devient li.item.opacity = r.F32() * 2.0f; (la relecture double l'opacité). J'ai d'abord essayé une faute symétrique sur l'écriture (PutF32(out, 1.0f) au lieu de it.opacity) : le test restait vert, car relire puis réécrire redonne les mêmes octets. Il faut une faute asymétrique entre écriture et lecture pour que l'aller-retour casse.
+
+Ce que le test a vu :
+La première écriture fait 144 octets ; la relecture remplit loaded avec opacity*2 (0.75 devient 1.5), la reconstruction puis la seconde écriture produisent donc d'autres octets : identiques : NON. Le test tombe (exit 1), alors que sur le vrai NkRefFile.h il rend identiques : OUI.
+
+Ce que le test ne voit pas :
+Il ne voit pas un champ que le format n'écrit pas : selected (la sélection) n'est jamais sérialisée, donc le modifier ne peut pas faire tomber le test. Exemple : je sélectionne l'image 1 avant d'écrire, puis je remets selected à 0 après relecture — les octets restent identiques. Une faute symétrique passe aussi (écrire pos.y à la place de pos.x dans les deux sens donne encore des octets identiques). Enfin le test ne vérifie pas que les valeurs relues sont justes : il compare seulement les deux écritures ; une faute qui change la valeur dans les deux sens resterait invisible.

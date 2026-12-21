@@ -1,0 +1,11 @@
+Ce que possède chaque fichier :
+NkRefView.h (86 lignes) ne contient que la caméra : le centre du monde (NkVec2), le zoom en pixels par unité monde, et les conversions PixelToWorld / WorldToPixel / ZoomAtPixel / GridSpacing / Reset. Il n'inclut que NKMath/NKMath.h : aucune fenêtre, aucun rendu.
+NkRefBoard.h (371 lignes) contient le modèle : NkRefItem (position, échelle, rotation, opacité, miroirs, texture, lien vers les octets source, sélection), NkRefStroke (trait de crayon), et NkRefBoard avec items, strokes, active, AddItem, RemoveSelected, MoveSelected, MirrorSelected, RaiseActive, Pack, BeginStroke/AppendStrokePoint/UndoStroke/ClearStrokes, boardDirty, mNextId. L'ordre du tableau items est la profondeur. Il n'inclut que NKMath, NKContainers (NkVector, NkString).
+NkRefFile.h (224 lignes) contient le format : le nombre magique NKRF, la version 1, NkRefSerialize / NkRefDeserialize (petit-boutiste), la structure NkRefLoadedItem. Il inclut NkRefBoard.h et NkRefView.h, et rien du moteur qui touche à l'écran.
+main.cpp (1977 lignes) est toute la glue : fenêtre NKWindow, événements, NKCanvas/NkGui, textures, décodage d'images, clique/glisser/zoom, panneau de réglages, presse-papiers, dialogues natifs, boucle d'images, crochets d'agent (NK_AGENT_*). C'est lui qui inclut NKWindow, NKEvent, NKCanvas, NKGui, NKImage, NKFileSystem, NKLogger, NKTime — et les trois fichiers de NkRef.
+
+La part des fichiers purs :
+Les trois fichiers purs (NkRefView.h, NkRefBoard.h, NkRefFile.h) font 86 + 371 + 224 = 681 lignes ; le total des quatre fichiers est 2658 lignes. 681 / 2658 = 0,2562..., soit environ 25,6 % (un quart) des lignes. La glue (main.cpp) en fait 1977, soit 74,4 %.
+
+Les deux fichiers que je garderais :
+NkRefView.h et NkRefBoard.h. Ce sont eux qui décident de ce que l'outil est : la caméra (la règle d'or du zoom, les conversions) et le modèle (les items, l'ordre comme profondeur, les traits). Le fichier le plus long, main.cpp, n'est que la manière de s'en servir : on peut le réécrire sans perdre les décisions. NkRefFile.h est important aussi, mais il se déduit du modèle (il ne fait que le sérialiser) ; la caméra et le modèle sont les deux choses dont tout le reste dépend.

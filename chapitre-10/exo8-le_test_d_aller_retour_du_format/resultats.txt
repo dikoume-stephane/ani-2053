@@ -1,0 +1,4 @@
+Format juste :
+octets : 144, relu : OUI, identiques : OUI
+Format casse :
+octets : 144, relu : OUI, identiques : NON
